@@ -1,0 +1,19 @@
+[*] '/Users/joypan/Downloads/研究生/教务/软件与系统安全/实验二/lab2a/2A/build/ret2shellcode'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      No canary found
+    NX:         NX enabled on new kernels
+    PIE:        No PIE (0x8048000)
+    Stack:      Executable
+    RWX:        Has RWX segments
+    Stripped:   No
+    Debuginfo:  Yes
+[*] buf2          = 0x804c060
+[*] shellcode len = 30
+[x] Starting local process '/usr/local/bin/docker'
+[+] Starting local process '/usr/local/bin/docker': pid 84467
+Copied to buf2, bye!
+PWNED_RET2SHELLCODE
+uid=0(root) gid=0(root) groups=0(root)
+
+[*] Process '/usr/local/bin/docker' stopped with exit code 0 (pid 84467)

