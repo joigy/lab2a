@@ -21,7 +21,8 @@ pack() {
   if [ -f "$ROOT/docs/play_${src}.mp4" ]; then
     cp "$ROOT/docs/play_${src}.mp4" "$dir/${NAME}_${ID}_${low}_play.mp4"
   fi
-  ( cd "$OUT" && rm -f "${NAME}_${ID}_${tag}.zip" && zip -q -r -X "${NAME}_${ID}_${tag}.zip" "${NAME}_${ID}_${tag}" )
+  rm -f "$OUT/${NAME}_${ID}_${tag}.zip"
+  python3 "$ROOT/scripts/zip_utf8.py" "$dir" "$OUT/${NAME}_${ID}_${tag}.zip"
   echo "packed $OUT/${NAME}_${ID}_${tag}.zip"
 }
 
