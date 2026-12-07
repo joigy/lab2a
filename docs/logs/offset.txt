@@ -1,0 +1,20 @@
+$ docker exec exp2 objdump -d -M intel build/ret2text | sed -n '/<vuln>:/,/gets@plt/p'
+080491cf <vuln>:
+ 80491cf:	55                   	push   ebp
+ 80491d0:	89 e5                	mov    ebp,esp
+ 80491d2:	83 ec 78             	sub    esp,0x78
+ 80491d5:	83 ec 0c             	sub    esp,0xc
+ 80491d8:	68 10 a0 04 08       	push   0x804a010
+ 80491dd:	e8 6e fe ff ff       	call   8049050 <puts@plt>
+ 80491e2:	83 c4 10             	add    esp,0x10
+ 80491e5:	83 ec 0c             	sub    esp,0xc
+ 80491e8:	8d 45 94             	lea    eax,[ebp-0x6c]
+ 80491eb:	50                   	push   eax
+ 80491ec:	e8 4f fe ff ff       	call   8049040 <gets@plt>
+
+$ docker exec exp2 objdump -d -M intel build/ret2text | sed -n '/<vuln>:/,/^$/p' | tail -5
+ 8049201:	83 c4 10             	add    esp,0x10
+ 8049204:	90                   	nop
+ 8049205:	c9                   	leave  
+ 8049206:	c3                   	ret    
+

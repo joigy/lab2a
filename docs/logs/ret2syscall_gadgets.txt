@@ -1,0 +1,8 @@
+$ ROPgadget --binary build/ret2syscall | grep -E 'pop eax ; ret$|pop ebx ; ret$|pop edx|int 0x80$|xor ecx, ecx ; pop ebx'
+0x0804a3e2 : int 0x80
+0x080b0d8a : pop eax ; ret
+0x08049022 : pop ebx ; ret
+0x08058519 : pop edx ; pop ebx ; ret
+0x08054783 : xor ecx, ecx ; pop ebx ; mov eax, ecx ; pop esi ; pop edi ; pop ebp ; ret
+0x0805f27c : xor ecx, ecx ; pop ebx ; pop esi ; jmp 0x805bcb0
+0x080508a9 : xor edx, edx ; pop ebx ; mov eax, edx ; pop esi ; pop edi ; pop ebp ; ret

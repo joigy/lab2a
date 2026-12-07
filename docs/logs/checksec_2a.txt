@@ -1,0 +1,12 @@
+$ python3 scripts/checksec_table.py
+binary         arch      RELRO         Canary  NX       PIE   
+------------------------------------------------------------
+ret2text       i386      Partial       No      Enabled  No    
+ret2shellcode  i386      Partial       No      Disabled No    
+ret2syscall    i386      Partial       Yes     Enabled  No    
+ret2libc1      i386      Partial       No      Enabled  No    
+ret2libc2      i386      Partial       No      Enabled  No    
+ret2libc3      i386      Partial       No      Enabled  No    
+level5         amd64     Partial       No      Enabled  No    
+noteheap       i386      Partial       No      Enabled  No    
+magicheap      amd64     Partial       Yes     Enabled  No    

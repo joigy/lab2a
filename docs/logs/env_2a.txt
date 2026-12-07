@@ -1,0 +1,6 @@
+$ docker exec exp2 uname -m
+i686
+$ docker exec exp2 ldd --version | head -1
+ldd (Ubuntu GLIBC 2.31-0ubuntu9.18) 2.31
+$ docker exec exp2 gcc --version | head -1
+gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
