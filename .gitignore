@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 *.o
+submit/
+docs/play_*.mp4
