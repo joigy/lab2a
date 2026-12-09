@@ -19,3 +19,4 @@ voice/raw/
 voice/*.wav
 voice/*.m4a
 voice/*.aiff
+voice/work/

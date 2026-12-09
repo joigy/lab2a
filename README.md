@@ -58,20 +58,26 @@ AUTO=1 python3 level5_ret2csu.py
 
 ## 演示视频
 
-本仓库提供两版 2A 演示视频：
+本仓库提供三版 2A 演示视频：
 
-- **真实屏幕录制（提交用）**：`video/2A_live.mp4`
-  - 2 分 04 秒，1920×1080，终端实拍，底部字幕，无配音
-  - 录制脚本：`video/live_demo.sh`
-  - 后期脚本：`scripts/build_live_video.py`
+- **真人讲解版（提交用）**：`video/2A_live_vo.mp4`
+  - 2 分 13 秒，1920×1080，真实终端录屏 + 本人讲解 + 字幕
+  - 配音稿：`docs/voiceover_2A_readable.pdf`
+  - 后期脚本：`scripts/build_vo_video.py`
+- **无配音录屏版**：`video/2A_live.mp4`
+  - 2 分 04 秒，终端实拍 + 字幕
+  - 录制脚本：`video/live_demo.sh`，后期：`scripts/build_live_video.py`
 - **合成动画版（备选）**：`video/2A_demo.mp4`
-  - 4 分 50 秒，终端动画 + TTS 配音 + 烧录字幕
+  - 4 分 50 秒，终端动画 + TTS 配音 + 字幕
   - 生成脚本：`scripts/build_video.py`、`scripts/make_srt.py`
 
-提交时把 `video/2A_live.mp4` 复制为 `docs/play_2A.mp4`，再运行 `scripts/package.sh`。
+提交时把 `video/2A_live_vo.mp4` 复制为 `docs/play_2A.mp4`，再运行 `scripts/package.sh`。
 
 ```bash
-# 真实录屏后期（需要先有 video/live_raw.mov 与时间轴文件）
+# 真人配音版：需要 voice/work/chunks 下的分段音频
+python3 scripts/build_vo_video.py
+
+# 无配音录屏后期
 python3 scripts/build_live_video.py
 
 # 合成动画版
