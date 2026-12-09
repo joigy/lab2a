@@ -8,4 +8,4 @@ SRC="$ROOT/video/2A_demo.mp4"
 "$FF" -hide_banner -i "$SRC" 2>&1 | grep -E "Duration|Stream" | head -4
 cp "$SRC" "$ROOT/docs/play_2A.mp4"
 bash "$ROOT/scripts/package.sh"
-ls -lh "$ROOT/docs/play_2A.mp4" "$ROOT/submit/潘政跃_292628015059014_EX2A.zip"
+ls -lh "$ROOT/docs/play_2A.mp4" "$ROOT/submit/潘政跃_202628015059014_EX2A.zip"

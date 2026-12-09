@@ -4,7 +4,7 @@
 <div class="cover-sub">基于栈溢出的 ROP 利用（Linux / IA-32）</div>
 <table class="cover-info">
 <tr><td>姓　　名</td><td>潘政跃</td></tr>
-<tr><td>学　　号</td><td>292628015059014</td></tr>
+<tr><td>学　　号</td><td>202628015059014</td></tr>
 <tr><td>实验名称</td><td>实验 2A：栈溢出与 ROP 利用</td></tr>
 <tr><td>完成日期</td><td>2026 年 12 月 8 日</td></tr>
 <tr><td>代码仓库</td><td>https://github.com/joigy/lab2a.git</td></tr>
@@ -809,5 +809,5 @@ AUTO=1 python3 ret2text.py
 https://github.com/joigy/lab2a.git
 ```
 
-仓库按 `2A/` 组织，提交记录包含靶机编写、编译、利用脚本调试、截图生成等过程。实验提交包中的 `潘政跃_292628015059014_ex2A_src` 目录即为该仓库的 `2A/` 部分。
+仓库按 `2A/` 组织，提交记录包含靶机编写、编译、利用脚本调试、截图生成等过程。实验提交包中的 `潘政跃_202628015059014_ex2A_src` 目录即为该仓库的 `2A/` 部分。
 

@@ -3,7 +3,7 @@
 中国科学院大学《软件与系统安全》实验 2A 的完整代码、日志、报告与演示视频。
 
 - 姓名：潘政跃
-- 学号：292628015059014
+- 学号：202628015059014
 - 报告：`docs/report_2A.pdf`
 - 视频：`video/2A_demo.mp4`（提交包中为 `..._ex2A_play.mp4`）
 - 视频脚本：`docs/video_script_2A.md`
@@ -58,7 +58,7 @@ AUTO=1 python3 level5_ret2csu.py
 
 ## 演示视频
 
-本仓库提供三版 2A 演示视频：
+本仓库提供两版 2A 演示视频：
 
 - **真人讲解版（提交用）**：`video/2A_live_vo.mp4`
   - 2 分 13 秒，1920×1080，真实终端录屏 + 本人讲解 + 字幕
@@ -67,9 +67,6 @@ AUTO=1 python3 level5_ret2csu.py
 - **无配音录屏版**：`video/2A_live.mp4`
   - 2 分 04 秒，终端实拍 + 字幕
   - 录制脚本：`video/live_demo.sh`，后期：`scripts/build_live_video.py`
-- **合成动画版（备选）**：`video/2A_demo.mp4`
-  - 4 分 50 秒，终端动画 + TTS 配音 + 字幕
-  - 生成脚本：`scripts/build_video.py`、`scripts/make_srt.py`
 
 提交时把 `video/2A_live_vo.mp4` 复制为 `docs/play_2A.mp4`，再运行 `scripts/package.sh`。
 
@@ -79,10 +76,6 @@ python3 scripts/build_vo_video.py
 
 # 无配音录屏后期
 python3 scripts/build_live_video.py
-
-# 合成动画版
-python3 scripts/build_video.py
-python3 scripts/make_srt.py --burn
 ```
 
 ## 文档与图
@@ -102,7 +95,7 @@ python3 scripts/build_report.py
 bash scripts/package.sh
 ```
 
-生成 `submit/潘政跃_292628015059014_EX2A.zip`，包含源码、报告与视频。
+生成 `submit/潘政跃_202628015059014_EX2A.zip`，包含源码、报告与视频。
 
 ## 第三方题目来源
 

@@ -6,10 +6,9 @@
 |---|---|
 | `2A_live_vo.mp4` | **真人讲解版（提交用）**：2:13，1080p，真实录屏 + 本人讲解 + 字幕 |
 | `2A_live.mp4` | 无配音录屏版：2:04，1080p，终端实拍 + 底部字幕 |
-| `2A_demo.mp4` | 合成动画版：4:50，1080p，TTS 配音 + 烧录字幕（备选） |
 | `live_demo.sh` | 真实录屏时在 Terminal 中执行的演示脚本 |
 | `live.ass` | 真实录屏版字幕（按分段计时生成） |
-| `2A_demo.srt` | 合成动画版字幕 |
+| `2A_demo.srt` | 旧合成动画版字幕（脚本保留，视频不再提交） |
 | `segments/` | 分段视频（调试用，不提交） |
 | `audio/` | 每段 TTS 音频（调试用，不提交） |
 | `frames/` | 终端动画帧（调试用，不提交） |
@@ -27,12 +26,6 @@ bash video/live_demo.sh
 python3 scripts/build_live_video.py
 ```
 
-合成动画版：
-
-```bash
-python3 scripts/build_video.py
-python3 scripts/make_srt.py --burn
-```
 
 依赖：
 

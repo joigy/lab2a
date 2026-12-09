@@ -3,7 +3,7 @@
 set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NAME="潘政跃"
-ID="292628015059014"
+ID="202628015059014"
 OUT="$ROOT/submit"
 mkdir -p "$OUT"
 

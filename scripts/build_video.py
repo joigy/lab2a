@@ -235,7 +235,7 @@ SEGMENTS = [
                "演示画面基于真实运行日志还原。",
         "title": "实验 2A",
         "subtitle": "基于栈溢出的 ROP 利用",
-        "meta": ["潘政跃　292628015059014", "2026 年 12 月", "GitHub: joigy/lab2a"],
+        "meta": ["潘政跃　202628015059014", "2026 年 12 月", "GitHub: joigy/lab2a"],
         "chips": ["ret2text", "ret2shellcode", "ret2syscall", "ret2libc1-3", "ret2csu"],
     },
     {
@@ -379,8 +379,8 @@ SEGMENTS = [
                "实验 2A：ret2text → ret2libc3 → ret2csu",
         "title": "谢谢观看",
         "subtitle": "实验 2A：从 ret2text 到 ret2csu",
-        "meta": ["潘政跃　292628015059014", "GitHub: joigy/lab2a"],
-        "chips": ["真实运行日志", "1080p", "TTS + 字幕"],
+        "meta": ["潘政跃　202628015059014", "GitHub: joigy/lab2a"],
+        "chips": ["真实运行日志", "1080p", "终端实拍 + 字幕"],
     },
 ]
 
