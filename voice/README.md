@@ -25,7 +25,13 @@ voice/raw/09_outro.wav
 voice/raw/full.m4a
 ```
 
-读 `docs/voiceover_2A_continuous.md`，**每段之间停 2 秒**，开头/结尾各留 2 秒空白。
+读可读版稿子（任选）：
+
+- 打印/PDF：`docs/voiceover_2A_readable.pdf`（大字，5 页）
+- 屏幕大字：浏览器打开 `docs/voiceover_2A_readable.html`（深色）
+- 纯文本：`docs/voiceover_2A_readable.md`
+
+**每段之间停 2 秒**，开头/结尾各留 2 秒空白。
 停顿清楚我就能按静音点切成 10 段；如果停顿不明显，我会用波形辅助切分。
 
 ## 录制建议

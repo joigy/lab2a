@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>实验 2A 讲解稿（录音版）</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Songti SC", serif;
+    font-size: 23pt; line-height: 1.75; color: #111;
+    max-width: 900px; margin: 0 auto; padding: 28px;
+  }
+  h1 { font-size: 21pt; margin: 0 0 6pt; font-family: "PingFang SC", sans-serif; }
+  .hint { font-size: 12pt; color: #666; margin-bottom: 14pt; font-family: "PingFang SC", sans-serif; }
+  .seg { page-break-inside: avoid; margin: 0 0 9mm; }
+  .label {
+    font-size: 13pt; color: #0b3d91; font-family: "PingFang SC", sans-serif;
+    border-left: 4px solid #0b3d91; padding-left: 8px; margin-bottom: 4mm;
+  }
+  .pause { text-align: center; color: #999; font-size: 13pt; margin: 5mm 0; font-family: "PingFang SC", sans-serif; }
+  .note {
+    font-size: 10.5pt; color: #666; border-top: 1px solid #ddd;
+    padding-top: 4mm; margin-top: 8mm; line-height: 1.6; font-family: "PingFang SC", sans-serif;
+  }
+  .note b { color: #333; }
+  @media screen {
+    body { background: #0b0e14; color: #e6edf3; max-width: 1100px; font-size: 34px; }
+    h1 { color: #79c0ff; font-size: 28px; }
+    .hint { color: #8b949e; font-size: 16px; }
+    .label { color: #79c0ff; border-color: #79c0ff; font-size: 18px; }
+    .pause { color: #8b949e; font-size: 18px; }
+    .note { color: #8b949e; border-color: #30363d; font-size: 14px; }
+  }
+  @media print {
+    body { background: #fff; color: #111; font-size: 20pt; }
+  }
+</style>
+</head>
+<body>
+
+<h1>实验 2A 讲解稿（录音版）</h1>
+<p class="hint">
+  开头留 2 秒空白，结尾留 2 秒；每段之间停 2 秒，不要说话。<br>
+  灰色标签不用读，只读正文。语速自然，读长了后期可以补静止帧或轻微变速。
+</p>
+
+<div class="seg">
+  <div class="label">片头</div>
+  <div>大家好，这是<br>软件与系统安全实验 2A 的演示。</div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">01　实验环境</div>
+  <div>
+    先看实验环境：<br>
+    i686 用户空间，glibc 2.31。<br>
+    checksec 显示六个课堂靶机，<br>
+    加上扩展题 level5。
+  </div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">02　ret2text</div>
+  <div>
+    ret2text 的漏洞在 vuln 的 gets。<br>
+    缓冲区距离 ebp 是 0x6c，<br>
+    覆盖到返回地址需要 112 字节。<br>
+    把返回地址改成 secure，<br>
+    就能执行 system。
+  </div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">03　ret2shellcode</div>
+  <div>
+    ret2shellcode 用 mprotect<br>
+    把 buf2 设为可读写可执行。<br>
+    三十字节的 shellcode 不含零字节，<br>
+    返回地址覆盖成 buf2。
+  </div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">04　ret2syscall</div>
+  <div>
+    ret2syscall 没有 system，<br>
+    但有 bin sh。<br>
+    我们用 gadget 设置<br>
+    eax、ebx、ecx、edx，<br>
+    然后执行 int 0x80，发起 execve。
+  </div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">05　ret2libc1</div>
+  <div>
+    ret2libc1 有 system 的 PLT 和 bin sh，<br>
+    只要按 cdecl 约定<br>
+    构造 system 的栈帧。
+  </div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">06　ret2libc2</div>
+  <div>
+    ret2libc2 没有 bin sh，<br>
+    先用 gets 写入 buf2，<br>
+    再用 pop ebx 平衡栈，<br>
+    最后调用 system。
+  </div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">07　ret2libc3</div>
+  <div>
+    ret2libc3 既没有 system，<br>也没有字符串。<br>
+    第一次用 puts 泄露 libc 基址，<br>
+    第二次用 gets 写入 bin sh，<br>
+    再调用 system。
+  </div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">08　ret2csu（level5）</div>
+  <div>
+    最后是 level5。<br>
+    六十四位程序没有 pop rdi<br>
+    这些参数 gadget。<br>
+    我们用 libc csu init 的<br>通用 gadget：<br>
+    先设置 rdx、rsi、edi，<br>
+    再 call write 泄露 libc；<br>
+    然后用 libc 里的 pop rdi 调用 system。
+  </div>
+  <div class="pause">（停 2 秒）</div>
+</div>
+
+<div class="seg">
+  <div class="label">片尾</div>
+  <div>
+    实验 2A 演示结束。<br>
+    代码和报告在 GitHub 的<br>joigy lab2a，<br>
+    谢谢观看。
+  </div>
+</div>
+
+<div class="note">
+  <b>读音提示（不用读出来）：</b><br>
+  0x6c 读“零 x 六 c”；bin sh 即 /bin/sh；cdecl 读“C decl”；<br>
+  __libc_csu_init 读“libc csu init”；joigy/lab2a 读“joigy lab2a”；<br>
+  ret2text / ret2shellcode / ret2syscall / ret2libc / ret2csu 可读“ret to text”等。
+</div>
+
+</body>
+</html>
