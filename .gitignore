@@ -9,3 +9,4 @@ video/segments/
 video/audio/
 video/tmp/
 video/*.mp4
+video/segments.txt
