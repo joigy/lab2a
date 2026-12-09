@@ -58,14 +58,23 @@ AUTO=1 python3 level5_ret2csu.py
 
 ## 演示视频
 
-2A 演示视频由脚本自动生成（终端动画 + TTS 配音 + 烧录字幕）：
+本仓库提供两版 2A 演示视频：
 
-- 成片：`video/2A_demo.mp4`（提交时复制为 `docs/play_2A.mp4`）
-- 字幕：`video/2A_demo.srt`
-- 生成脚本：`scripts/build_video.py`
-- 说明：`video/README.md`
+- **真实屏幕录制（提交用）**：`video/2A_live.mp4`
+  - 2 分 04 秒，1920×1080，终端实拍，底部字幕，无配音
+  - 录制脚本：`video/live_demo.sh`
+  - 后期脚本：`scripts/build_live_video.py`
+- **合成动画版（备选）**：`video/2A_demo.mp4`
+  - 4 分 50 秒，终端动画 + TTS 配音 + 烧录字幕
+  - 生成脚本：`scripts/build_video.py`、`scripts/make_srt.py`
+
+提交时把 `video/2A_live.mp4` 复制为 `docs/play_2A.mp4`，再运行 `scripts/package.sh`。
 
 ```bash
+# 真实录屏后期（需要先有 video/live_raw.mov 与时间轴文件）
+python3 scripts/build_live_video.py
+
+# 合成动画版
 python3 scripts/build_video.py
 python3 scripts/make_srt.py --burn
 ```

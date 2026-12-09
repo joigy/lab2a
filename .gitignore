@@ -12,3 +12,5 @@ video/*.mp4
 video/segments.txt
 docs/*.html
 scripts/__pycache__/
+video/*.mov
+video/live_*.png

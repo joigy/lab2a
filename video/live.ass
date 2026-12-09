@@ -1,0 +1,23 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2.2,0,2,80,80,10,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.23,Default,,0,0,0,,实验 2A\N终端实拍演示
+Dialogue: 0,0:00:02.23,0:00:14.09,Default,,0,0,0,,实验环境：i686 / glibc 2.31\Nchecksec：6 个课堂靶机 + level5
+Dialogue: 0,0:00:14.09,0:00:29.09,Default,,0,0,0,,ret2text：覆盖 vuln 返回地址到 secure()\N缓冲区在 ebp-0x6c，偏移 112
+Dialogue: 0,0:00:29.09,0:00:43.00,Default,,0,0,0,,ret2shellcode：mprotect(buf2, rwx)\N30 字节 execve shellcode，返回地址 → buf2
+Dialogue: 0,0:00:43.00,0:00:58.86,Default,,0,0,0,,ret2syscall：ROP 设置 eax/ebx/ecx/edx\Nexecve("/bin/sh") + int 0x80
+Dialogue: 0,0:00:58.86,0:01:08.26,Default,,0,0,0,,ret2libc1：system@plt + "/bin/sh"\N按 cdecl 约定构造 system 栈帧
+Dialogue: 0,0:01:08.26,0:01:17.69,Default,,0,0,0,,ret2libc2：gets 写入 "/bin/sh"\Npop ebx 平衡栈后调用 system
+Dialogue: 0,0:01:17.69,0:01:30.87,Default,,0,0,0,,ret2libc3：puts(puts@got) 泄露 libc\N计算基址后二次劫持 system
+Dialogue: 0,0:01:30.87,0:01:53.20,Default,,0,0,0,,ret2csu：__libc_csu_init 通用 gadget\Nwrite 泄露 libc → system("/bin/sh")
+Dialogue: 0,0:01:53.20,0:01:56.20,Default,,0,0,0,,演示结束\Ngithub.com/joigy/lab2a
