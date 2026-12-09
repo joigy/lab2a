@@ -17,6 +17,8 @@ pack() {
   mkdir -p "$srcdir"
   cp -R "$ROOT/$src/." "$srcdir/"
   find "$srcdir" -name '.DS_Store' -delete
+  find "$srcdir" -name '__pycache__' -type d -prune -exec rm -rf {} +
+  find "$srcdir" -name '*.pyc' -delete
   cp "$ROOT/docs/report_${src}.pdf" "$dir/${NAME}_${ID}_${low}_report.pdf"
   if [ -f "$ROOT/docs/play_${src}.mp4" ]; then
     cp "$ROOT/docs/play_${src}.mp4" "$dir/${NAME}_${ID}_${low}_play.mp4"
