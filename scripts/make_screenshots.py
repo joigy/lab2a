@@ -166,13 +166,11 @@ def render(title, lines, out_path, cmd=None):
 
 SPECS = [
     ("env_2a", "实验环境：i386 Ubuntu 20.04 / glibc 2.31", "docs/logs/env_2a.txt", None),
-    ("checksec_2a", "checksec：九个靶机的保护机制", "docs/logs/checksec_2a.txt", None),
+    ("checksec_2a", "checksec：七个靶机的保护机制", "docs/logs/checksec_2a.txt", None),
     ("offset", "定位溢出偏移：vuln() 的缓冲区在 ebp-0x6c", "docs/logs/offset.txt", None),
     ("ret2shellcode_seg", "ret2shellcode：RWX 段与 rwx 缓冲区", "docs/logs/ret2shellcode_seg.txt", None),
     ("ret2syscall_gadgets", "ret2syscall：gadget 搜索", "docs/logs/ret2syscall_gadgets.txt", None),
     ("level5_csu", "level5：__libc_csu_init 中的通用 gadget", "docs/logs/level5_csu.txt", None),
-    ("env_2b", "实验环境：glibc 2.23（16.04）与 glibc 2.31（20.04）", "docs/logs/env_2b.txt", None),
-    ("unsorted_demo", "Unsorted Bin Attack 原理验证", "docs/logs/unsorted_demo.txt", None),
     ("ret2text", "ret2text：劫持返回地址到 secure()", "2A/logs/ret2text.log", "python3 2A/exploit/ret2text.py"),
     ("ret2shellcode", "ret2shellcode：跳转到 buf2 执行 shellcode", "2A/logs/ret2shellcode.log", "python3 2A/exploit/ret2shellcode.py"),
     ("ret2syscall", "ret2syscall：ROP 构造 execve 系统调用", "2A/logs/ret2syscall.log", "python3 2A/exploit/ret2syscall.py"),
@@ -180,8 +178,6 @@ SPECS = [
     ("ret2libc2", "ret2libc2：gets 写入 /bin/sh 后调用 system", "2A/logs/ret2libc2.log", "python3 2A/exploit/ret2libc2.py"),
     ("ret2libc3", "ret2libc3：泄露 libc 后二次劫持", "2A/logs/ret2libc3.log", "python3 2A/exploit/ret2libc3.py"),
     ("level5", "level5（ret2csu）：泄露 libc 并 getshell", "2A/logs/level5_ret2csu.log", "python3 2A/exploit/level5_ret2csu.py"),
-    ("magicheap", "magicheap：Unsorted Bin Attack 修改 magic", "2B/logs/magicheap.log", "python3 2B/exploit/magicheap.py"),
-    ("noteheap", "NoteHeap：UAF + tcache poisoning 劫持 __free_hook", "2B/logs/noteheap.log", "python3 2B/exploit/noteheap.py"),
 ]
 
 

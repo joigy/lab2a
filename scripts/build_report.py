@@ -141,4 +141,3 @@ def build(name, title):
 
 if __name__ == "__main__":
     build("report_2A", "实验2A 基于栈溢出的ROP利用")
-    build("report_2B", "实验2B 堆内存溢出的利用")

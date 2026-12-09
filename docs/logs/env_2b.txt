@@ -1,4 +1,0 @@
-$ docker exec exp2 ldd --version | head -1
-ldd (Ubuntu GLIBC 2.31-0ubuntu9.18) 2.31
-$ docker exec exp16 ldd --version | head -1
-ldd (Ubuntu GLIBC 2.23-0ubuntu11.3) 2.23

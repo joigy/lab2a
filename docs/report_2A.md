@@ -82,7 +82,7 @@ CFLAGS := -m32 -O0 -g -fno-pie -no-pie -fno-stack-protector \
 
 ## 1.4 保护机制检查
 
-使用 pwntools 读取 ELF 头与程序头，得到九个靶机的保护情况：
+使用 pwntools 读取 ELF 头与程序头，得到七个靶机的保护情况：
 
 <img class="fig" src="images/fig_checksec_2a.png">
 <p class="caption">图 1-2　checksec：各靶机的保护机制</p>
@@ -809,5 +809,5 @@ AUTO=1 python3 ret2text.py
 https://github.com/joigy/lab2a.git
 ```
 
-仓库按 `2A/`、`2B/` 分目录组织，提交记录包含靶机编写、编译、利用脚本调试、截图生成等过程。实验提交包中的 `潘政跃_292628015059014_ex2A_src` 目录即为该仓库的 `2A/` 部分。
+仓库按 `2A/` 组织，提交记录包含靶机编写、编译、利用脚本调试、截图生成等过程。实验提交包中的 `潘政跃_292628015059014_ex2A_src` 目录即为该仓库的 `2A/` 部分。
 

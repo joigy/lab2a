@@ -1,7 +1,7 @@
 [*] segment intro
     TTS 21.06s  anim 0.28s  target 22.46s
 [*] segment env
-    TTS 31.07s  anim 19.24s  target 32.47s
+    TTS 31.07s  anim 18.34s  target 32.47s
 [*] segment ret2text
     TTS 28.70s  anim 23.54s  target 30.10s
 [*] segment ret2shellcode

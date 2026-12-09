@@ -203,7 +203,7 @@ def file_lines(path, prefixes=None, contains=None):
     return out
 
 
-CHECK = file_lines("docs/logs/checksec_2a.txt", prefixes=("binary", "---", "ret2", "level5", "noteheap", "magicheap"))
+CHECK = file_lines("docs/logs/checksec_2a.txt", prefixes=("binary", "---", "ret2", "level5"))
 OFFSET = file_lines("docs/logs/offset.txt", prefixes=("804", "0804"))
 GADGETS = file_lines("docs/logs/ret2syscall_gadgets.txt", prefixes=("0x",))
 SEGS_L = file_lines("docs/logs/ret2shellcode_seg.txt", prefixes=("LOAD", "GNU"))

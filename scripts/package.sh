@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 生成课程提交包（ZIP，不加密）。录屏文件请放到 docs/play_2A.mp4、docs/play_2B.mp4 后再运行本脚本。
+# 生成课程提交包（ZIP，不加密）。录屏文件请放到 docs/play_2A.mp4 后再运行本脚本。
 set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NAME="潘政跃"
@@ -8,9 +8,9 @@ OUT="$ROOT/submit"
 mkdir -p "$OUT"
 
 pack() {
-  tag="$1"                # EX2A / EX2B
-  src="$2"                # 2A / 2B
-  low="ex${src}"          # ex2A / ex2B
+  tag="EX2A"
+  src="2A"
+  low="ex${src}"          # ex2A
   dir="$OUT/${NAME}_${ID}_${tag}"
   srcdir="$dir/${NAME}_${ID}_${low}_src"
   rm -rf "$dir"
@@ -27,4 +27,3 @@ pack() {
 }
 
 pack EX2A 2A
-pack EX2B 2B

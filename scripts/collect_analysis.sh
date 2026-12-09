@@ -36,15 +36,4 @@ mkdir -p "$OUT"
   docker exec exp2 objdump -d -M intel /work/2A/medium-rop/hitcon-level5/level5 | sed -n '/<__libc_csu_init>:/,/400625/p'
 } > "$OUT/level5_csu.txt"
 
-{
-  echo "\$ docker exec exp2 ldd --version | head -1"
-  docker exec exp2 ldd --version | head -1
-  echo "\$ docker exec exp16 ldd --version | head -1"
-  docker exec exp16 ldd --version | head -1
-} > "$OUT/env_2b.txt"
-
-{
-  echo "\$ gcc unsorted_demo.c -o unsorted_demo && ./unsorted_demo"
-  docker exec exp16 bash -lc 'cd /work/2B/magicheap && gcc unsorted_demo.c -o unsorted_demo && ./unsorted_demo'
-} > "$OUT/unsorted_demo.txt"
 echo "done"

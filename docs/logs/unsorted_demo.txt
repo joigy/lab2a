@@ -1,6 +1,0 @@
-$ gcc unsorted_demo.c -o unsorted_demo && ./unsorted_demo
-mesg: ttyname failed: Inappropriate ioctl for device
-target before : 0x11111111
-p[0] (fd)     : 0x7fffff5ceb78
-p[1] (bk)     : 0x7fffff5ceb78
-target after  : 0x7fffff5ceb78

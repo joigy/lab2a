@@ -16,8 +16,6 @@ FILES = [
     ("2A/build/ret2libc2", "ret2libc2"),
     ("2A/build/ret2libc3", "ret2libc3"),
     ("2A/medium-rop/hitcon-level5/level5", "level5"),
-    ("2B/noteheap/noteheap", "noteheap"),
-    ("2B/magicheap/magicheap", "magicheap"),
 ]
 
 
