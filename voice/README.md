@@ -17,6 +17,17 @@ voice/raw/09_outro.wav
 
 对应文字在 `docs/voiceover_2A.md`，时间轴在 `docs/voiceover_2A.srt`。
 
+## 方案 B：一镜到底（你选的方式）
+
+也可以只录一条完整音频：
+
+```
+voice/raw/full.m4a
+```
+
+读 `docs/voiceover_2A_continuous.md`，**每段之间停 2 秒**，开头/结尾各留 2 秒空白。
+停顿清楚我就能按静音点切成 10 段；如果停顿不明显，我会用波形辅助切分。
+
 ## 录制建议
 
 - 安静房间，手机/耳机麦克风即可；不要背景音乐。
