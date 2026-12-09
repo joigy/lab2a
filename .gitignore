@@ -15,3 +15,7 @@ scripts/__pycache__/
 video/*.mov
 video/live_*.png
 video/live_concat.txt
+voice/raw/
+voice/*.wav
+voice/*.m4a
+voice/*.aiff
