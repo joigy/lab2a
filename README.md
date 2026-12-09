@@ -66,6 +66,19 @@ AUTO=1 python3 magicheap.py
 AUTO=1 python3 noteheap.py
 ```
 
+## 演示视频
+
+2A 演示视频由脚本自动生成（终端动画 + TTS 配音 + 烧录字幕）：
+
+- 成片：`video/2A_demo.mp4`（提交时复制为 `docs/play_2A.mp4`）
+- 字幕：`video/2A_demo.srt`
+- 生成脚本：`scripts/build_video.py`
+- 说明：`video/README.md`
+
+```bash
+python3 scripts/build_video.py
+```
+
 ## 文档与图
 
 ```bash

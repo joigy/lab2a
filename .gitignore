@@ -4,3 +4,8 @@ __pycache__/
 *.o
 submit/
 docs/play_*.mp4
+video/frames/
+video/segments/
+video/audio/
+video/tmp/
+video/*.mp4

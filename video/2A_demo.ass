@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2.2,0,2,90,90,44,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:06.23,Default,,0,0,0,,大家好，这是《软件与系统安全》实验 2A 的演示。
+Dialogue: 0,0:00:06.23,0:00:11.46,Default,,0,0,0,,本实验在 32 位 Linux 下复现六种 ROP 利用
+Dialogue: 0,0:00:11.46,0:00:17.06,Default,,0,0,0,,并完成 CTF-wiki 中级 ROP 的 ret2csu 题目。
+Dialogue: 0,0:00:17.06,0:00:21.06,Default,,0,0,0,,演示画面基于真实运行日志还原。
+Dialogue: 0,0:00:22.61,0:00:32.28,Default,,0,0,0,,实验环境：i686 用户空间 / glibc 2.31
+Dialogue: 0,0:00:32.28,0:00:39.02,Default,,0,0,0,,checksec：ret2text 仅 NX
+Dialogue: 0,0:00:39.02,0:00:53.53,Default,,0,0,0,,ret2shellcode 关闭 NX，其余为非 PIE + Partial RELRO。
+Dialogue: 0,0:00:55.08,0:01:09.76,Default,,0,0,0,,ret2text：程序自带 secure() → system("/bin/sh")
+Dialogue: 0,0:01:09.76,0:01:23.63,Default,,0,0,0,,vuln() 的缓冲区在 ebp-0x6c，返回地址偏移 112。
+Dialogue: 0,0:01:25.18,0:01:35.68,Default,,0,0,0,,ret2shellcode：mprotect(buf2, rwx) + strncpy
+Dialogue: 0,0:01:35.68,0:01:48.87,Default,,0,0,0,,30 字节 execve shellcode，不含 0x00，返回地址覆盖为 buf2。
+Dialogue: 0,0:01:50.42,0:02:03.42,Default,,0,0,0,,ret2syscall：静态链接，无 system，有 "/bin/sh"
+Dialogue: 0,0:02:03.42,0:02:14.56,Default,,0,0,0,,eax=0xb, ebx=&sh, ecx=edx=0, int 0x80；
+Dialogue: 0,0:02:14.56,0:02:24.07,Default,,0,0,0,,组合 gadget 解决 pop ecx/edx 缺失。
+Dialogue: 0,0:02:25.62,0:02:33.58,Default,,0,0,0,,ret2libc1：system@plt + "/bin/sh"
+Dialogue: 0,0:02:33.58,0:02:47.89,Default,,0,0,0,,payload：112 + system@plt + exit@plt + &sh + 0（cdecl 栈帧）。
+Dialogue: 0,0:02:49.44,0:02:58.76,Default,,0,0,0,,ret2libc2：无 "/bin/sh"，用 gets 写入 buf2
+Dialogue: 0,0:02:58.76,0:03:10.69,Default,,0,0,0,,gets(buf2) → pop ebx; ret → system(buf2)，注意栈平衡。
+Dialogue: 0,0:03:12.24,0:03:21.11,Default,,0,0,0,,ret2libc3：puts(puts@got) 泄露 libc → 二次劫持
+Dialogue: 0,0:03:21.11,0:03:27.33,Default,,0,0,0,,libc_base = leak - puts_offset；
+Dialogue: 0,0:03:27.33,0:03:32.08,Default,,0,0,0,,stage2 用 gets + system。
+Dialogue: 0,0:03:33.63,0:03:57.17,Default,,0,0,0,,ret2csu（HITCON 2015 level5）：64 位，仅 read 溢出
+Dialogue: 0,0:03:57.17,0:04:26.48,Default,,0,0,0,,csu gadget 设置 rdx/rsi/edi → write 泄露 → system("/bin/sh")。
+Dialogue: 0,0:04:28.03,0:04:39.22,Default,,0,0,0,,完整代码 / 日志 / 报告：github.com/joigy/lab2a
+Dialogue: 0,0:04:39.22,0:04:48.78,Default,,0,0,0,,实验 2A：ret2text → ret2libc3 → ret2csu

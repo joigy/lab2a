@@ -1,0 +1,21 @@
+[*] segment intro
+    TTS 21.06s  anim 0.28s  target 22.46s
+[*] segment env
+    TTS 31.07s  anim 19.24s  target 32.47s
+[*] segment ret2text
+    TTS 28.70s  anim 23.54s  target 30.10s
+[*] segment ret2shellcode
+    TTS 23.84s  anim 19.55s  target 25.24s
+[*] segment ret2syscall
+    TTS 33.80s  anim 27.72s  target 35.20s
+[*] segment ret2libc1
+    TTS 22.42s  anim 17.14s  target 23.82s
+[*] segment ret2libc2
+    TTS 21.40s  anim 17.55s  target 22.80s
+[*] segment ret2libc3
+    TTS 19.99s  anim 16.39s  target 21.39s
+[*] segment level5
+    TTS 53.00s  anim 43.46s  target 54.40s
+[*] segment outro
+    TTS 20.90s  anim 0.28s  target 22.30s
+final: /Users/joypan/Downloads/研究生/教务/软件与系统安全/实验二/lab2a/video/2A_demo.mp4 4.8 min
